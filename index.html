@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mian Jee Pizza — Digital Menu & Late-Night WhatsApp Order | Jalalpur Jattan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Hide scrollbars for horizontal category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#FFFBEB] text-[#1C1917] min-h-screen flex flex-col selection:bg-[#F59E0B] selection:text-[#1C1917]">
+
+    <!-- Subtle Demo Protection Top Ribbon -->
+    <div class="bg-[#1C1917] text-[#F59E0B] text-[11px] font-extrabold tracking-widest uppercase py-1.5 px-3 text-center border-b border-amber-500/30 flex items-center justify-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse"></span>
+        <span>DEMO PREVIEW • Sample Menu for Mian Jee Pizza</span>
+    </div>
+
+    <!-- Main Mobile-First App Shell -->
+    <div class="flex-1 w-full max-w-xl mx-auto bg-white shadow-2xl flex flex-col relative pb-24 border-x border-amber-200/70">
+        
+        <!-- Appetizing Crimson & Melted Cheese Gold Hero Header -->
+        <header class="bg-gradient-to-br from-[#DC2626] via-[#B91C1C] to-[#991B1B] text-white p-5 sm:p-6 rounded-b-3xl shadow-lg relative overflow-hidden">
+            <!-- Warm melted cheese radial glow -->
+            <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#F59E0B]/25 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-amber-300/15 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <!-- Live Late-Night Hours Badge -->
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#F59E0B] text-[#1C1917] shadow-xs mb-2.5">
+                            <span class="w-2 h-2 rounded-full bg-[#DC2626] animate-ping"></span>
+                            <span>Open Late • 12:00 PM – 5:00 AM</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight flex items-center gap-2">
+                            <span>Mian Jee Pizza</span>
+                            <span class="text-2xl" aria-hidden="true">🍕</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm text-amber-100 mt-1 font-medium">
+                            Hot Cheesy Pizzas, Stuffed Crusts, Zingers & Midnight Deals
+                        </p>
+                    </div>
+
+                    <!-- One-Tap Call Link -->
+                    <a href="tel:+923147222844" class="shrink-0 bg-[#F59E0B] hover:bg-amber-400 text-[#1C1917] p-3 rounded-2xl shadow-md flex flex-col items-center justify-center transition transform active:scale-95" title="Call Mian Jee Pizza">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        <span class="text-[10px] font-extrabold mt-1 uppercase tracking-wider">Call</span>
+                    </a>
+                </div>
+
+                <!-- Location & WhatsApp Ordering Strip -->
+                <div class="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-1.5 text-amber-50 truncate">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-[#F59E0B] shrink-0"></i>
+                        <span class="truncate font-semibold">Adda Tam Tam, Jalalpur Jattan</span>
+                    </div>
+                    <span class="shrink-0 font-bold px-2.5 py-1 rounded-lg bg-black/25 text-[#FDE68A] border border-amber-400/30 flex items-center gap-1">
+                        <i data-lucide="flame" class="w-3 h-3 text-[#F59E0B]"></i> Fast WhatsApp Order
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sticky Search & Horizontal Category Filter Bar -->
+        <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-100 pt-3.5 pb-2.5 px-4">
+            <!-- Real-Time Search Bar -->
+            <div class="relative mb-3">
+                <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    oninput="handleSearch(this.value)"
+                    placeholder="Search Crown Crust, Fajita, Deals, Zinger..." 
+                    class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm font-medium bg-[#FFFBEB]/60 border border-amber-200 text-[#1C1917] placeholder-stone-400 outline-none focus:border-[#DC2626] focus:bg-white focus:ring-2 focus:ring-[#DC2626]/15 transition"
+                >
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#1C1917] p-1">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Horizontal Scrollable Category Filter Tabs -->
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <main class="px-4 pt-4 flex-1 bg-gradient-to-b from-[#FFFBEB]/40 to-white">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="activeCategoryTitle" class="text-base font-extrabold text-[#1C1917]">Full Menu</h2>
+                <span id="itemCountBadge" class="text-xs font-bold text-[#B91C1C] bg-red-100/80 px-2.5 py-0.5 rounded-full">0 items</span>
+            </div>
+
+            <!-- Menu Cards Container -->
+            <div id="menuGrid" class="space-y-3.5">
+                <!-- Injected dynamically via JS -->
+            </div>
+
+            <!-- Empty Search Fallback State -->
+            <div id="emptyState" class="hidden py-14 text-center">
+                <div class="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-amber-100 text-[#DC2626]">
+                    <i data-lucide="pizza" class="w-6 h-6"></i>
+                </div>
+                <p class="font-bold text-sm text-[#1C1917]">No items matched your search</p>
+                <p class="text-xs text-stone-500 mt-1">Try searching another pizza flavor or reset filters.</p>
+                <button onclick="clearSearch()" class="mt-3.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#DC2626] text-white hover:bg-[#B91C1C] transition">
+                    Show All Menu Items
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="px-4 py-6 mt-4 text-center text-xs text-stone-500 border-t border-amber-100 bg-[#FFFBEB]/50">
+            <p class="font-bold text-[#1C1917]">Mian Jee Pizza • Adda Tam Tam, Jalalpur Jattan</p>
+            <p class="mt-1">Open Late 12:00 PM – 5:00 AM • Phone & WhatsApp: 0314 7222844</p>
+        </footer>
+    </div>
+
+    <!-- Floating Bottom Cart Summary Bar -->
+    <div id="stickyCartBar" class="fixed bottom-0 inset-x-0 z-40 p-3 pointer-events-none transition-transform duration-300 translate-y-full">
+        <div class="max-w-xl mx-auto pointer-events-auto">
+            <button onclick="openCartDrawer()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white border border-[#F59E0B]/50 shadow-xl shadow-red-950/25 flex items-center justify-between font-bold text-sm transition transform active:scale-[0.99]">
+                <div class="flex items-center gap-2.5">
+                    <span id="cartBadgeCount" class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold bg-[#F59E0B] text-[#1C1917]">
+                        0
+                    </span>
+                    <span class="font-extrabold">View Order Cart</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="cartBarTotal" class="text-base font-extrabold text-[#FDE68A]">Rs. 0</span>
+                    <i data-lucide="chevron-up" class="w-4 h-4 text-[#FDE68A]"></i>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide-Up Checkout Drawer Backdrop -->
+    <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-[#1C1917]/65 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-200"></div>
+
+    <!-- Slide-Up Checkout Modal Drawer -->
+    <div id="cartDrawer" class="fixed bottom-0 inset-x-0 z-50 max-w-xl mx-auto bg-white text-[#1C1917] rounded-t-3xl shadow-2xl transform translate-y-full transition-transform duration-300 max-h-[90vh] flex flex-col border-t border-amber-200">
+        <!-- Modal Header -->
+        <div class="p-4 border-b border-amber-100 flex items-center justify-between shrink-0 bg-[#FFFBEB]/60 rounded-t-3xl">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-[#DC2626] text-white flex items-center justify-center shadow-xs">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-base leading-tight">Your Pizza Order</h3>
+                    <p class="text-[11px] text-stone-500">Mian Jee Pizza • Adda Tam Tam, Jalalpur Jattan</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="clearCart()" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-red-50 text-[#DC2626] hover:bg-red-100 transition">
+                    Clear All
+                </button>
+                <button onclick="closeCartDrawer()" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scrollable Modal Body -->
+        <div class="p-4 overflow-y-auto space-y-4 flex-1">
+            <!-- Selected Items List -->
+            <div id="cartItemsContainer" class="space-y-2.5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Order Type Toggle: Home Delivery vs Pickup / Dine-in -->
+            <div class="pt-1">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2">Order Type</label>
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#FFFBEB] border border-amber-200/80">
+                    <button type="button" onclick="setOrderType('Home Delivery')" id="typeDeliveryBtn" class="py-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-[#DC2626] text-white shadow-xs">
+                        <i data-lucide="bike" class="w-4 h-4"></i> Home Delivery
+                    </button>
+                    <button type="button" onclick="setOrderType('Pickup / Dine-in')" id="typePickupBtn" class="py-2.5 rounded-lg text-xs font-bold text-stone-700 hover:text-[#1C1917] transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="store" class="w-4 h-4"></i> Pickup / Dine-in
+                    </button>
+                </div>
+            </div>
+
+            <!-- Optional Customer & Address Details Form -->
+            <div class="space-y-3 pt-1">
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Your Name (Optional)</label>
+                    <input type="text" id="customerName" placeholder="e.g. Ali Raza" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-amber-200 outline-none focus:border-[#DC2626] transition">
+                </div>
+                <div>
+                    <label id="addressLabel" class="block text-xs font-bold text-stone-700 mb-1">Delivery Address / Landmark (Optional)</label>
+                    <input type="text" id="customerAddress" placeholder="Adda Tam Tam, Mohalla, Street, or Landmark" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-amber-200 outline-none focus:border-[#DC2626] transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Special Instructions (Optional)</label>
+                    <input type="text" id="orderNotes" placeholder="e.g. Extra cheese, spicy, call on arrival" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white border border-amber-200 outline-none focus:border-[#DC2626] transition">
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer: Total PKR & Direct WhatsApp Order Button -->
+        <div class="p-4 border-t border-amber-100 bg-[#FFFBEB]/60 shrink-0 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-stone-600">Total Payable (PKR)</span>
+                <span id="drawerTotalAmount" class="text-xl font-extrabold text-[#DC2626]">Rs. 0</span>
+            </div>
+            <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
+                <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
+                <span>Order on WhatsApp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mian Jee Pizza Menu, Size Selector & WhatsApp Checkout Script -->
+    <script>
+        /**
+         * Complete pizzeria configuration and realistic PKR menu items for Mian Jee Pizza
+         * Signature Pizzas support Small (S), Medium (M), and Large (L) interactive sizing.
+         */
+        const PIZZERIA = {
+            name: 'Mian Jee Pizza',
+            whatsapp: '923147222844',
+            categories: [
+                'All',
+                'Signature Pizzas',
+                'Late-Night Deals',
+                'Burgers & Zingers',
+                'Pasta & Sides',
+                'Drinks & Dips'
+            ],
+            menu: [
+                // Signature Pizzas (with dynamic Small / Medium / Large pricing)
+                {
+                    id: 'pz_special',
+                    name: 'Mian Jee Special Pizza',
+                    category: 'Signature Pizzas',
+                    emoji: '👑',
+                    badgeBg: 'from-red-600 to-amber-500',
+                    tag: 'House Bestseller',
+                    desc: 'Loaded with spicy tikka chicken, fajita chunks, sausages, mushrooms, black olives, jalapenos & double mozzarella.',
+                    sizes: { Small: 650, Medium: 1150, Large: 1650 }
+                },
+                {
+                    id: 'pz_crown',
+                    name: 'Crown Crust Special Pizza',
+                    category: 'Signature Pizzas',
+                    emoji: '🧀',
+                    badgeBg: 'from-amber-500 to-orange-600',
+                    tag: 'Cheese Stuffed',
+                    desc: 'Golden cheese-stuffed crown edges filled with creamy kabab bites, spicy chicken, onions, capsicum & signature sauce.',
+                    sizes: { Small: 750, Medium: 1290, Large: 1850 }
+                },
+                {
+                    id: 'pz_fajita',
+                    name: 'Chicken Fajita Pizza',
+                    category: 'Signature Pizzas',
+                    emoji: '🌶️',
+                    badgeBg: 'from-red-500 to-rose-600',
+                    tag: 'Classic Hit',
+                    desc: 'Zesty Mexican-spiced chicken chunks, crunchy bell peppers, sweet onions & 100% pure mozzarella cheese.',
+                    sizes: { Small: 590, Medium: 1050, Large: 1490 }
+                },
+                {
+                    id: 'pz_malai',
+                    name: 'Malai Boti Creamy Pizza',
+                    category: 'Signature Pizzas',
+                    emoji: '🔥',
+                    badgeBg: 'from-amber-400 to-red-500',
+                    tag: 'Chef Special',
+                    desc: 'Tender charcoal-flavored malai boti pieces drizzled with rich garlic cream sauce, green chilies & melted cheese.',
+                    sizes: { Small: 650, Medium: 1150, Large: 1620 }
+                },
+
+                // Late-Night Deals
+                {
+                    id: 'dl_midnight',
+                    name: 'Midnight Family Deal (Until 5 AM)',
+                    category: 'Late-Night Deals',
+                    emoji: '🌙',
+                    badgeBg: 'from-red-700 to-amber-600',
+                    tag: 'Late-Night Saver',
+                    desc: '1 Large Signature Pizza + 1 Medium Fajita Pizza + 1 Garlic Mayo Dip + 1.5 Liter Cold Drink.',
+                    price: 2590
+                },
+                {
+                    id: 'dl_student',
+                    name: 'Adda Tam Tam Student Combo',
+                    category: 'Late-Night Deals',
+                    emoji: '🍔',
+                    badgeBg: 'from-amber-500 to-red-600',
+                    tag: 'Hot Deal',
+                    desc: '1 Small Fajita Pizza + 1 Crispy Zinger Burger + Regular Masala Fries + 345ml Cold Drink.',
+                    price: 1090
+                },
+                {
+                    id: 'dl_double',
+                    name: 'Double Large Pizza Feast',
+                    category: 'Late-Night Deals',
+                    emoji: '🍕',
+                    badgeBg: 'from-red-600 to-orange-500',
+                    tag: 'Best Value',
+                    desc: 'Any 2 Large Pizzas (Fajita / Tikka / Hot & Spicy) + 1.5 Liter Cold Drink.',
+                    price: 2790
+                },
+
+                // Burgers & Zingers
+                {
+                    id: 'bg_zinger',
+                    name: 'Mian Jee Mighty Zinger Burger',
+                    category: 'Burgers & Zingers',
+                    emoji: '🍔',
+                    badgeBg: 'from-amber-500 to-red-600',
+                    tag: 'Crispy Crunch',
+                    desc: 'Extra-crispy spicy thigh fillet stacked with cheese slice, fresh iceberg & signature creamy sauce in a toasted bun.',
+                    price: 480
+                },
+                {
+                    id: 'bg_tower',
+                    name: 'Double Decker Cheese Zinger',
+                    category: 'Burgers & Zingers',
+                    emoji: '🔥',
+                    badgeBg: 'from-red-600 to-amber-500',
+                    tag: 'Heavyweight',
+                    desc: 'Two crunchy fried chicken fillets layered with melted cheddar, jalapenos & smoky chipotle sauce.',
+                    price: 650
+                },
+
+                // Pasta & Sides
+                {
+                    id: 'ps_alfredo',
+                    name: 'Creamy Chicken Alfredo Pasta',
+                    category: 'Pasta & Sides',
+                    emoji: '🍝',
+                    badgeBg: 'from-amber-400 to-orange-500',
+                    tag: 'Oven Baked',
+                    desc: 'Penne pasta tossed in rich parmesan-garlic white sauce with grilled chicken strips and baked mozzarella topping.',
+                    price: 750
+                },
+                {
+                    id: 'ps_fries',
+                    name: 'Crispy Pizza Loaded Fries',
+                    category: 'Pasta & Sides',
+                    emoji: '🍟',
+                    badgeBg: 'from-red-500 to-amber-500',
+                    tag: 'Fan Favorite',
+                    desc: 'Golden masala fries topped with warm cheese sauce, spicy chicken chunks, olives, jalapenos & mayo.',
+                    price: 490
+                },
+                {
+                    id: 'ps_wings',
+                    name: 'Oven-Baked Peri Wings (8 Pcs)',
+                    category: 'Pasta & Sides',
+                    emoji: '🍗',
+                    badgeBg: 'from-red-600 to-rose-600',
+                    tag: '',
+                    desc: 'Juicy oven-roasted chicken wings glazed in spicy peri-peri sauce served with garlic dip.',
+                    price: 520
+                },
+
+                // Drinks & Dips
+                {
+                    id: 'dd_dip',
+                    name: 'Signature Garlic Mayo Dip',
+                    category: 'Drinks & Dips',
+                    emoji: '🥣',
+                    badgeBg: 'from-amber-400 to-yellow-500',
+                    tag: '',
+                    desc: 'Creamy house-blended roasted garlic & herb dip—ideal for pizza crusts and fries.',
+                    price: 90
+                },
+                {
+                    id: 'dd_drink',
+                    name: 'Chilled 1.5 Liter Cold Drink',
+                    category: 'Drinks & Dips',
+                    emoji: '🥤',
+                    badgeBg: 'from-red-600 to-red-800',
+                    tag: '',
+                    desc: 'Ice-cold 1.5L family bottle (Pepsi / 7Up / Dew / Pakola — mention preference in notes).',
+                    price: 220
+                }
+            ]
+        };
+
+        // Application State
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let orderType = 'Home Delivery';
+        // Tracks selected size per pizza card ('Small' | 'Medium' | 'Large'), defaulting to 'Medium'
+        let selectedSizes = {};
+        // Cart keyed by cartKey (e.g., "pz_special__Medium" or "bg_zinger") -> { itemId, size, qty }
+        let cart = {};
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Default all multi-size pizzas to 'Medium' for instant one-tap adding
+            PIZZERIA.menu.forEach(item => {
+                if (item.sizes) {
+                    selectedSizes[item.id] = 'Medium';
+                }
+            });
+            renderCategories();
+            renderMenu();
+            lucide.createIcons();
+        });
+
+        /**
+         * Renders horizontal scrollable category filter pills
+         */
+        function renderCategories() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = PIZZERIA.categories.map(cat => {
+                const isActive = cat === activeCategory;
+                const styles = isActive
+                    ? 'bg-[#DC2626] text-white shadow-sm'
+                    : 'bg-[#FFFBEB] text-[#1C1917] border border-amber-200 hover:bg-amber-100/70';
+                return `
+                    <button 
+                        onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" 
+                        class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${styles}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(category) {
+            activeCategory = category;
+            renderCategories();
+            renderMenu();
+        }
+
+        /**
+         * Real-time search filter
+         */
+        function handleSearch(value) {
+            searchQuery = value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderMenu();
+        }
+
+        function clearSearch() {
+            searchQuery = '';
+            activeCategory = 'All';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderCategories();
+            renderMenu();
+        }
+
+        /**
+         * Updates the active size selector on a Signature Pizza card
+         */
+        function selectPizzaSize(itemId, size) {
+            selectedSizes[itemId] = size;
+            renderMenu();
+        }
+
+        /**
+         * Helper to construct unique cart key and resolve item unit price
+         */
+        function getCartKey(itemId, size = null) {
+            return size ? `${itemId}__${size}` : itemId;
+        }
+
+        function getItemPrice(item, size = null) {
+            if (item.sizes) {
+                const chosen = size || selectedSizes[item.id] || 'Medium';
+                return item.sizes[chosen];
+            }
+            return item.price;
+        }
+
+        /**
+         * Renders menu cards with inline Small / Medium / Large size pills and +/- quantity controls
+         */
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = PIZZERIA.menu.filter(item => {
+                const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+                const matchesSearch = !searchQuery ||
+                    item.name.toLowerCase().includes(searchQuery) ||
+                    item.desc.toLowerCase().includes(searchQuery) ||
+                    item.category.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            document.getElementById('activeCategoryTitle').textContent =
+                searchQuery ? 'Search Results' : (activeCategory === 'All' ? 'Full Menu' : activeCategory);
+            document.getElementById('itemCountBadge').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const hasSizes = Boolean(item.sizes);
+                const activeSize = hasSizes ? (selectedSizes[item.id] || 'Medium') : null;
+                const unitPrice = getItemPrice(item, activeSize);
+                const cKey = getCartKey(item.id, activeSize);
+                const qty = cart[cKey] ? cart[cKey].qty : 0;
+
+                const tagHtml = item.tag
+                    ? `<span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300/70 mb-1">${item.tag}</span>`
+                    : '';
+
+                // Interactive Small / Medium / Large selector pills for Signature Pizzas
+                const sizeSelectorHtml = hasSizes ? `
+                    <div class="mt-2.5 flex items-center gap-1.5">
+                        ${['Small', 'Medium', 'Large'].map(sz => {
+                            const isChosen = sz === activeSize;
+                            const shortLabel = sz === 'Small' ? 'S' : (sz === 'Medium' ? 'M' : 'L');
+                            const pillClasses = isChosen
+                                ? 'bg-[#F59E0B] text-[#1C1917] border-[#F59E0B] shadow-2xs font-extrabold'
+                                : 'bg-[#FFFBEB] text-stone-600 border-amber-200 hover:bg-amber-100/70 font-semibold';
+                            return `
+                                <button 
+                                    type="button"
+                                    onclick="selectPizzaSize('${item.id}', '${sz}')"
+                                    class="px-2.5 py-1 rounded-lg text-[11px] border transition ${pillClasses}">
+                                    ${shortLabel} • Rs.${item.sizes[sz]}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                ` : '';
+
+                const controlsHtml = qty === 0
+                    ? `<button onclick="updateCartItem('${item.id}', ${activeSize ? `'${activeSize}'` : 'null'}, 1)" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#DC2626] text-white hover:bg-[#B91C1C] flex items-center gap-1 shadow-xs transition transform active:scale-95">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
+                       </button>`
+                    : `<div class="flex items-center gap-2 rounded-xl p-1 bg-[#FFFBEB] border border-amber-300">
+                            <button onclick="updateCartItem('${item.id}', ${activeSize ? `'${activeSize}'` : 'null'}, -1)" class="w-7 h-7 rounded-lg bg-white text-[#1C1917] hover:bg-amber-100 flex items-center justify-center font-bold shadow-2xs transition">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="text-xs font-extrabold text-[#1C1917] min-w-[18px] text-center">${qty}</span>
+                            <button onclick="updateCartItem('${item.id}', ${activeSize ? `'${activeSize}'` : 'null'}, 1)" class="w-7 h-7 rounded-lg bg-[#DC2626] text-white hover:bg-[#B91C1C] flex items-center justify-center font-bold shadow-2xs transition">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                       </div>`;
+
+                return `
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-white border border-amber-200/80 shadow-xs hover:border-[#F59E0B] transition">
+                        <div class="flex items-start justify-between gap-3">
+                            <!-- Food Emoji Badge -->
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${item.badgeBg} flex items-center justify-center text-2xl shadow-xs shrink-0 select-none" aria-hidden="true">
+                                ${item.emoji}
+                            </div>
+
+                            <!-- Item Info -->
+                            <div class="flex-1 min-w-0">
+                                ${tagHtml}
+                                <h3 class="font-extrabold text-sm sm:text-base text-[#1C1917] leading-snug">${item.name}</h3>
+                                <p class="text-xs text-stone-500 mt-1 leading-relaxed">${item.desc}</p>
+                            </div>
+                        </div>
+
+                        <!-- Optional Size Pills -->
+                        ${sizeSelectorHtml}
+
+                        <!-- Bottom Price & Add/Qty Row -->
+                        <div class="mt-3 pt-2.5 border-t border-amber-100/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-extrabold text-sm sm:text-base text-[#DC2626]">Rs. ${unitPrice.toLocaleString()}</span>
+                                ${activeSize ? `<span class="text-[11px] font-semibold text-stone-500 ml-1">(${activeSize})</span>` : ''}
+                            </div>
+                            <div class="shrink-0">
+                                ${controlsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        /**
+         * Adds, increments, or decrements a cart entry (respecting pizza size variants)
+         */
+        function updateCartItem(itemId, size, delta) {
+            const cKey = getCartKey(itemId, size);
+            const currentQty = cart[cKey] ? cart[cKey].qty : 0;
+            const nextQty = currentQty + delta;
+
+            if (nextQty <= 0) {
+                delete cart[cKey];
+            } else {
+                cart[cKey] = { itemId, size, qty: nextQty };
+            }
+
+            renderMenu();
+            updateCartSummary();
+            if (!document.getElementById('cartDrawer').classList.contains('translate-y-full')) {
+                renderDrawerItems();
+            }
+        }
+
+        function clearCart() {
+            cart = {};
+            renderMenu();
+            updateCartSummary();
+            closeCartDrawer();
+        }
+
+        /**
+         * Updates sticky bottom cart bar and modal bill total
+         */
+        function updateCartSummary() {
+            let totalCount = 0;
+            let totalAmount = 0;
+
+            Object.values(cart).forEach(entry => {
+                const item = PIZZERIA.menu.find(m => m.id === entry.itemId);
+                if (item) {
+                    const price = getItemPrice(item, entry.size);
+                    totalCount += entry.qty;
+                    totalAmount += price * entry.qty;
+                }
+            });
+
+            document.getElementById('cartBadgeCount').textContent = totalCount;
+            document.getElementById('cartBarTotal').textContent = `Rs. ${totalAmount.toLocaleString()}`;
+            document.getElementById('drawerTotalAmount').textContent = `Rs. ${totalAmount.toLocaleString()}`;
+
+            const stickyBar = document.getElementById('stickyCartBar');
+            if (totalCount > 0) {
+                stickyBar.classList.remove('translate-y-full');
+            } else {
+                stickyBar.classList.add('translate-y-full');
+            }
+        }
+
+        /**
+         * Slide-up checkout modal controls
+         */
+        function openCartDrawer() {
+            renderDrawerItems();
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+            const drawer = document.getElementById('cartDrawer');
+            backdrop.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                drawer.classList.remove('translate-y-full');
+            });
+            lucide.createIcons();
+        }
+
+        function closeCartDrawer() {
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+            const drawer = document.getElementById('cartDrawer');
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('translate-y-full');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+            }, 250);
+        }
+
+        function renderDrawerItems() {
+            const container = document.getElementById('cartItemsContainer');
+            const entries = Object.values(cart);
+
+            if (entries.length === 0) {
+                closeCartDrawer();
+                return;
+            }
+
+            container.innerHTML = entries.map(entry => {
+                const item = PIZZERIA.menu.find(m => m.id === entry.itemId);
+                if (!item) return '';
+                const unitPrice = getItemPrice(item, entry.size);
+                const lineTotal = unitPrice * entry.qty;
+                const titleWithSize = entry.size ? `${item.name} (${entry.size})` : item.name;
+
+                return `
+                    <div class="p-3 rounded-2xl bg-[#FFFBEB]/60 border border-amber-200 flex items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs sm:text-sm font-bold text-[#1C1917] truncate">${titleWithSize}</p>
+                            <p class="text-xs text-stone-500 mt-0.5">Rs. ${unitPrice.toLocaleString()} × ${entry.qty} = <span class="font-extrabold text-[#DC2626]">Rs. ${lineTotal.toLocaleString()}</span></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="updateCartItem('${entry.itemId}', ${entry.size ? `'${entry.size}'` : 'null'}, -1)" class="w-7 h-7 rounded-lg bg-white border border-amber-200 hover:bg-amber-100 text-[#1C1917] flex items-center justify-center font-bold transition">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="text-xs font-extrabold w-5 text-center">${entry.qty}</span>
+                            <button onclick="updateCartItem('${entry.itemId}', ${entry.size ? `'${entry.size}'` : 'null'}, 1)" class="w-7 h-7 rounded-lg bg-[#DC2626] text-white hover:bg-[#B91C1C] flex items-center justify-center font-bold transition">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        /**
+         * Toggles between Home Delivery and Pickup / Dine-in
+         */
+        function setOrderType(type) {
+            orderType = type;
+            const deliveryBtn = document.getElementById('typeDeliveryBtn');
+            const pickupBtn = document.getElementById('typePickupBtn');
+            const addressLabel = document.getElementById('addressLabel');
+            const addressInput = document.getElementById('customerAddress');
+
+            if (type === 'Home Delivery') {
+                deliveryBtn.className = 'py-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-[#DC2626] text-white shadow-xs';
+                pickupBtn.className = 'py-2.5 rounded-lg text-xs font-bold text-stone-700 hover:text-[#1C1917] transition flex items-center justify-center gap-1.5';
+                addressLabel.textContent = 'Delivery Address / Landmark (Optional)';
+                addressInput.placeholder = 'Adda Tam Tam, Mohalla, Street, or Landmark';
+            } else {
+                pickupBtn.className = 'py-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-[#DC2626] text-white shadow-xs';
+                deliveryBtn.className = 'py-2.5 rounded-lg text-xs font-bold text-stone-700 hover:text-[#1C1917] transition flex items-center justify-center gap-1.5';
+                addressLabel.textContent = 'Pickup Time or Table Number (Optional)';
+                addressInput.placeholder = 'e.g. Pickup in 20 mins / Family Table #2';
+            }
+        }
+
+        /**
+         * Formats the itemized PKR order marked as [DEMO TEST ORDER] and opens WhatsApp
+         */
+        function sendWhatsAppOrder() {
+            const name = document.getElementById('customerName').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const notes = document.getElementById('orderNotes').value.trim();
+
+            let orderLines = [];
+            let grandTotal = 0;
+
+            Object.values(cart).forEach((entry, index) => {
+                const item = PIZZERIA.menu.find(m => m.id === entry.itemId);
+                if (item) {
+                    const unitPrice = getItemPrice(item, entry.size);
+                    const subtotal = unitPrice * entry.qty;
+                    grandTotal += subtotal;
+                    const label = entry.size ? `${item.name} (${entry.size})` : item.name;
+                    orderLines.push(`${index + 1}. ${label} x${entry.qty} — Rs. ${subtotal.toLocaleString()}`);
+                }
+            });
+
+            if (orderLines.length === 0) return;
+
+            const messageText = [
+                `*[DEMO TEST ORDER] — ${PIZZERIA.name}*`,
+                `Assalam-o-Alaikum! Testing the new mobile digital menu order flow:`,
+                ``,
+                `*Order Type:* ${orderType}`,
+                name ? `*Customer:* ${name}` : null,
+                address ? `*${orderType === 'Home Delivery' ? 'Delivery Address' : 'Pickup / Table'}:* ${address}` : null,
+                notes ? `*Instructions:* ${notes}` : null,
+                ``,
+                `*Itemized Order:*`,
+                ...orderLines,
+                ``,
+                `*Total Amount: Rs. ${grandTotal.toLocaleString()}*`,
+                `_(Sample Menu Preview for Mian Jee Pizza, Adda Tam Tam)_`
+            ].filter(Boolean).join('\n');
+
+            const whatsappUrl = `https://wa.me/${PIZZERIA.whatsapp}?text=${encodeURIComponent(messageText)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
